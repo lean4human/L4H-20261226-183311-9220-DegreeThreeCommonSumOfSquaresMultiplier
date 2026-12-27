@@ -1,0 +1,193 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A degree-four lower bound for the order-five permanent gap multiplier},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Quantum optics and polynomial sums of squares; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% The title states the result and the question it answers.
+\newcommand{\per}{\operatorname{per}}
+\title{A degree-four lower bound for the order-five permanent gap multiplier}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{ORCID 0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the real order-five setting of Lavi's sum-of-squares certificate for
+Soules' permanent bound, every common multiplier has total degree at
+least four. A multiplier of degree at most three must be positive at
+some diagonal matrix with three positive entries. The first nonzero
+coefficient of the gap along a Gram specialization there is a sextic
+in six variables that is not a sum of squares. The argument uses only
+the standard representation gap.
+\end{abstract}
+
+\section{Introduction}
+Let \(A=F^{\mathsf T}F\) for a real five-by-five frame \(F\). For a
+permutation \(\sigma\), write \(w_\sigma(A)=\prod_i A_{i,\sigma(i)}\).
+On the sum-zero subspace of \(\mathbb R^5\), let \(P_\sigma\)
+permute the coordinates. The standard representation gap is
+\[
+ \Delta_{(4,1)}(A,x)=\per(A)\|x\|^2
+   -\sum_{\sigma\in S_5}w_\sigma(A)\langle x,P_\sigma x\rangle.
+\]
+This realizes the source's \((4,1)\) gap in Euclidean coordinates
+\cite[Sections 2.1 and 2.3]{lavi}. Lavi's Corollary~4 bounds the least
+common multiplier degree between three and five. The last question of
+Section~5 asks for its exact value.
+
+\section{Main result}
+\begin{theorem}
+Suppose \(m\) is a polynomial in the entries of a real symmetric
+five-by-five matrix, strictly positive on every positive semidefinite
+matrix with positive diagonal. If
+\[
+ m(F^{\mathsf T}F)\Delta_{(4,1)}(F^{\mathsf T}F,x)
+\]
+is a sum of squares in the entries of \(F\) and the standard
+representation coordinates of \(x\), then \(\deg m\ge4\). Consequently the least common
+multiplier degree in Lavi's question is four or five.
+\end{theorem}
+
+\begin{proof}
+Assume \(\deg m\le3\). Restrict \(m\) to diagonal matrices and call
+the resulting polynomial \(r\). It satisfies \(r(1,1,1,1,1)>0\).
+Choose a nonzero monomial of \(r\) and a three-element set of
+coordinates containing its support. Setting the other two
+coordinates to zero retains that monomial and leaves a nonzero
+polynomial. By continuity from strictly positive diagonals the
+restricted polynomial is nonnegative on the positive orthant. It
+cannot vanish on the entire orthant, so it takes a strictly positive
+value at some point there. Relabeling coordinates, write the
+corresponding matrix \(A_0\) as
+\(\operatorname{diag}(u_0,0,0,u_3,u_4)\) with \(u_0,u_3,u_4>0\).
+
+Use the frame with columns
+\[
+ \sqrt{u_0}e_0,\quad t(ae_0+be_1),\quad t(ce_0+de_1),
+ \quad\sqrt{u_3}e_3,\quad\sqrt{u_4}e_4
+\]
+and take \(x\) with first three coordinates obtained by centering
+\((0,p,q)\), and last two coordinates zero. Here \(e_i\) are the
+coordinate unit vectors. The Gram matrix at \(t=0\) is \(A_0\).
+Only the six permutations fixing \(3,4\) have nonzero weight.
+The identity contributes zero to the gap. The other five weights,
+after factoring out \(u_0u_3u_4t^4\), are
+\[
+\begin{array}{c|ccccc}
+ \sigma &(01)&(02)&(12)&(012)&(021)\\ \hline
+ w_\sigma/(u_0u_3u_4t^4)
+ &a^2(c^2+d^2)&c^2(a^2+b^2)&(ac+bd)^2&ac(ac+bd)&ac(ac+bd).
+\end{array}
+\]
+For each weight the gap factor is
+\(\|x-P_\sigma x\|^2/2\). The transpositions give \(p^2,q^2,(q-p)^2\),
+and each cycle gives half their sum. Thus the specialized gap is
+\(u_0u_3u_4t^4 G\), where
+\[
+\begin{split}
+ G={}& 2\bigl(p^2+q^2+(q-p)^2\bigr)(ac)^2
+       +p^2(ad)^2+q^2(bc)^2+(q-p)^2(bd)^2\\
+    &+\bigl(p^2+q^2+3(q-p)^2\bigr)acbd.
+\end{split}
+\]
+In a nonzero sum of polynomial squares in \(t\), the coefficient
+of the lowest power of \(t\) is a sum of squares of the lowest
+coefficients of its summands. The sum of their squares is nonzero
+because a real polynomial vanishing on all real inputs is zero.
+The coefficient of \(t^4\) in the multiplied gap is
+\(m(A_0)u_0u_3u_4 G\), a positive constant times \(G\).
+The lemma below therefore gives the required contradiction.
+\end{proof}
+
+\begin{lemma}
+The polynomial \(G\) above is not a sum of polynomial squares over
+\(\mathbb R\).
+\end{lemma}
+
+\begin{proof}
+The polynomial has degree two separately in each of the three
+pairs \((p,q),(a,b),(c,d)\), and vanishes when any pair is set to
+zero. In an assumed sum of squares each summand vanishes when any
+pair is set to zero, hence each of its monomials has degree at least
+one in each pair. Taking the degree \((2,2,2)\) part of the sum
+therefore gives a sum of squares of trilinear forms equal to \(G\).
+Collect these forms into a vector
+\[
+ \bigl(pA_0+qA_1\bigr)ac+\bigl(pB_0+qB_1\bigr)ad
+  +\bigl(pC_0+qC_1\bigr)bc+\bigl(pD_0+qD_1\bigr)bd .
+\]
+Here the letters with subscripts denote fixed real vectors.
+
+At \((p,q)=(1,0)\) the squared norm equals
+\((2ac+bd)^2+(ad)^2\). Comparing \((bc)^2\), \((ac)^2\),
+\((bd)^2\), and \(acbd\) gives
+\(C_0=0,\ \|A_0\|^2=4,\ \|D_0\|^2=1,\ \langle A_0,D_0\rangle=2\).
+Thus \(\|A_0-2D_0\|^2=0\).
+At \((0,1)\) the squared norm equals \((2ac+bd)^2+(bc)^2\),
+which gives \(B_1=0\) and \(A_1=2D_1\) by the same coefficient
+comparison. At \((1,1)\) it equals \(4(ac)^2+(ad+bc)^2\), so
+\(D_0+D_1=0\) and \(\|A_0+A_1\|^2=4\). This contradicts
+\(A_0+A_1=2(D_0+D_1)\).
+\end{proof}
+
+\section*{Frozen Lean statement}
+The Lean4Human target \texttt{9220} combines the gaps
+in the regular representation with the sign component removed.
+The same specialization uses a vector supported on the subgroup
+fixing \(3,4\), with coordinate \(x_{g(0)}\) at \(g\), where the
+three uncentered values of \(x\) are \(0,p,q\). For each fixed
+\(g(0)\) the two possible permutations have opposite signs.
+The sign-removal map therefore fixes the specialized vector.
+For a subgroup element \(\sigma\), the squared norm of the
+difference between the vector and its left translate is twice
+\(\|x-P_\sigma x\|^2\), since each of the three labels occurs twice.
+Consequently the regular-representation gap gives the same \(G\)
+with an extra factor of two. The Lean disproof uses this form of the
+specialization. The argument above gives the obstruction directly
+for the source's standard representation.
+
+\paragraph{Contributions.} Used Codex through Lean4Human to derive and formalize the degree-four lower bound and prepare the manuscript. Through The Omega Institute's research workflow, Codex proved the boundary positivity lemma and checked the non-sum-of-squares obstruction against the frozen Lean proposition.
+\paragraph{Methods.} The first author used Codex through Lean4Human to select the question, derive the disproof, formalize and check the frozen Lean statement, and draft this note. Codex (GPT-6) performed those steps with Lean4Human skills v2.18.2. Lean4Human supplied the proof checking and publication infrastructure.
+Lean checks the exact negation of the frozen regular-representation
+proposition. The source comparison and the direct standard
+representation argument are given in this note. The checked entry
+is \texttt{wishpool\_disproof} in
+\path{lean/proofs/proposition/Solution.lean}.
+\href{https://lean4human.org/en/problems/L4H-20261226-183311-9220-DegreeThreeCommonSumOfSquaresMultiplier}{Lean4Human problem 9220}.
+
+\paragraph{Responsibility and corrections.}
+The authors share responsibility for the fidelity of the manuscript
+to the proof, sources and credits and for correcting errors.
+Contact the corresponding author through the submitting GitHub account
+\href{https://github.com/ElonSG}{\texttt{@ElonSG}} or the topic repository.
+\begin{thebibliography}{9}
+\bibitem{lavi}
+Yair Lavi, \emph{Soules' conjecture for real positive semidefinite
+matrices holds exactly through order five}, Hexagon 2612.07578v2
+(2026). \url{https://hexagonmath.org/pdf/2612.07578v2}
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and ChronoAI Pte. Ltd.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"A degree-four lower bound for the order-five permanent gap multiplier","abstract":"In the real order-five setting of Lavi's sum-of-squares certificate for Soules' permanent bound, every common multiplier has total degree at least four. A multiplier of degree at most three must be positive at some diagonal matrix with three positive entries. The first nonzero coefficient of the gap along a Gram specialization there is a sextic in six variables that is not a sum of squares. The argument uses only the standard representation gap.","authors":[{"given":"Haobo","family":"Ma","orcid":"0009-0008-4944-977X","contribution":"Used Codex through Lean4Human to derive and formalize the degree-four lower bound and prepare the manuscript."}],"project_contribution":"Through The Omega Institute's research workflow, Codex proved the boundary positivity lemma and checked the non-sum-of-squares obstruction against the frozen Lean proposition.","ai_use":"The first author used Codex through Lean4Human to select the question, derive the disproof, formalize and check the frozen Lean statement, and draft this note. Codex (GPT-6) performed those steps with Lean4Human skills v2.18.2. Lean4Human supplied the proof checking and publication infrastructure."}
